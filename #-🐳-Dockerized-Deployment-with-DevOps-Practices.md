@@ -15,7 +15,7 @@ The `docker-compose.yaml` file resides inside a subfolder (`docker/`). To allow 
 This makes file organization modular, easy to manage, and more readable when using tools like the `tree` command.
 
 Here's a redacted structure of the project:
-
+```
 portfolio 
 ├── bin 
 ├── config 
@@ -30,7 +30,7 @@ portfolio
 │ └── statistics 
 └── docker 
   └── docker-compose.yaml
-
+```
 ---
 
 
