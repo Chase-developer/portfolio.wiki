@@ -57,7 +57,7 @@ public static final List<Chapter> Chapters = List.of(
 ### 📝 Markdown Rendering
 
 Instead of hardcoding chapter content, a <textarea> stores the Markdown content, which is dynamically loaded and converted to HTML using **Showdown.js** and **Highlight.js** for code blocks.
-```
+```html
 <textarea id="raw-text" th:data-src="@{${file}}" hidden></textarea>
 <div id="output" class="tab markdown"><span class="loading-text">Loading...<span></div>
 ```
