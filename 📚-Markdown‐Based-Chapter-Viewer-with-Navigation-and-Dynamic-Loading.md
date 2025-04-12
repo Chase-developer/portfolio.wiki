@@ -1,6 +1,6 @@
 This wiki explains the **Markdown chapter viewer** feature of the portfolio website, highlighting its **dynamic loading**, **navigation system**, and **Markdown-to-HTML rendering**. It streamlines content delivery and maintenance, while reducing the number of HTML files and the need for styling rewrites.
 
-This system builds on the concept of [dynamically loading context](#) to keep the experience efficient and maintainable.
+This system builds on the concept of [Cloud Storage Optimization](https://github.com/Chase-developer/portfolio/wiki/%E2%98%81%EF%B8%8F-Cloud-Storage-Optimization-via-OCI-SDK-Integration) to keep the experience efficient and maintainable.
 
 ---
 
