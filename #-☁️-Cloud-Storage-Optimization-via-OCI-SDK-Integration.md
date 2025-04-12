@@ -1,69 +1,49 @@
-## 📝 Overview  
-To streamline and maintain the UI structure of the portfolio website, the HTML layout is broken down into modular Thymeleaf fragments. This allows for easier development, consistent design, and reuse of standard components like headers, footers, and scripts across all pages. It also makes updating global UI elements more efficient and organized.
+## 📝 Overview
+To ensure the portfolio website remains lightweight and scalable, a custom file management system was implemented using Oracle Cloud Infrastructure (OCI). The primary goal was to offload static assets (e.g., images) from the server instance to a remote Oracle Object Storage bucket. This helps reduce bandwidth usage and processing overhead on the hosting instance, and significantly slims down the Docker image by externalizing bulky resources.
 
 ---
 
 ## 🛠️ Technical Documentation
 
-### ⚙️ Key Fragment Components
-- **`head-content`** – Defines the page's `<meta>` and links to required CSS stylesheets.
-- **`header-nav`** – Navigation bar with internal page links, logo, and social icons (LinkedIn/GitHub).
-- **`contact`** – A bottom contact section with a simple message and email.
-- **`footer-script`** – General-purpose JavaScript imports for UI effects and animations.
-- **`markdown-script`** – Additional scripts for markdown rendering, toggles, and navigation.
-- **`sync-button(text)`** – A reusable animated button with hover effects and layered text.
+### ⚙️ Key Components
+- **`OCIStorageService`** – Handles all interactions with the Oracle Object Storage Bucket via the OCI SDK.
+- **`ResourceService`** – Manages the tracking and validation of static resources using a `static_index` file.
 
 ---
 
-### 🧱 Fragment Usage Examples
+### 📂 File Upload, Update, and Deletion Logic
 
-Fragments are included in Thymeleaf templates using the `th:replace` attribute:
+A centralized tracking system was developed using a file called `static_index`. This file maintains:
+- Full path of each uploaded file
+- MD5 hash for integrity checks
 
-```html
-<div th:replace="fragments :: header-nav"></div>
-```
+The system works as follows:
 
-They can also be parameterized, like:
+#### ➕ Upload
+- If a file is **not found** in `static_index`, it is considered new and uploaded to the bucket.
+- The MD5 hash and path are added to the tracking file.
 
-```html
-<div th:replace="fragments :: sync-button('Submit')"></div>
-```
+#### 🔁 Update
+- If a file **exists in the index**, its current MD5 hash is compared with the one in the index.
+- If there's a mismatch, the file is re-uploaded to ensure the latest version is stored.
 
----
-
-### 🧩 Layout Features
-
-- **Responsive Top Navigation**:  
-  Contains page links and social icons. A hamburger menu toggle is provided for smaller screens using `#menu-toggle`.
-
-- **Web Info Badge**:  
-  Displays server-related metadata like Oracle Cloud integration, AWS hosting info, SSL badge, and a dynamic views counter.
-
-- **Modular Script Imports**:  
-  Scripts are separated by function: UI animation, markdown rendering, or user interaction, allowing you to load only what's necessary per page.
+#### ➖ Deletion
+- The system queries the bucket for the current list of stored objects.
+- Any object **not found** in the `static_index` is treated as outdated and deleted.
+- This serves as a form of hygiene and reduces the chance of unused files becoming potential attack surfaces.
 
 ---
 
-### 🗂️ Folder Structure
+### 🔐 Pre-Auth URL Refreshing
 
-Fragments are stored inside the standard Thymeleaf `templates` directory:
-
-```
-src  
-└── main  
-    └── resources  
-        └── templates  
-            └── fragments.html
-```
+To demonstrate automated cloud resource handling, a system was also developed to **refresh pre-authenticated URLs every 23 hours**. While not strictly necessary for functionality, this feature showcases end-to-end lifecycle management of cloud-hosted assets, highlighting the ability to work with expiring cloud tokens and secure access.
 
 ---
 
 ## ✅ Benefits
 
-- ♻️ **Reusability** – Centralized components reduce HTML duplication.
-- 🧹 **Clean Code** – Easier to read, maintain, and extend.
-- 🛡️ **Infrastructure Display** – Clearly communicates backend features to users.
-- 📱 **Mobile-Friendly** – Built-in support for responsive navigation.
-
----
-
+- Reduces bandwidth and CPU usage on the server
+- Keeps Docker images lightweight
+- Automatically maintains consistency between local assets and cloud storage
+- Removes stale or orphaned files, improving security
+- Demonstrates real-world experience working with cloud SDKs and resource lifecycle management
